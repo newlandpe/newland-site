@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewLand — Опис привілеїв</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700;800&display=swap"><link rel="stylesheet" href="newland.css"></head><body>
+<nav class="nl-nav w" aria-label="Сторінки"><a href="index.html">Донат</a><a href="privileges.html" aria-current="page">Привілеї</a><a href="news.html">Новини</a><a href="team.html">Команда</a><a href="contacts.html">Контакти</a><div class="nl-switch"></div></nav>
+<main class="w page">
+<section class="card"><h1>Опис привілеїв</h1><p>Кожен наступний привілей містить команди всіх попередніх. Усі привілеї залишаються після вайпу.</p></section>
+<section class="card"><h2>Порівняння</h2><div class="scroll"><table><thead><tr><th>Привілей</th><th>Ціна</th><th>Привати</th><th>Блоків у приваті</th><th>Збереження інвентарю</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<div class="page" id="ranks" style="padding:0"></div>
+</main>
+<footer><div class="w"><b>NewLand Games</b><a href="contacts.html">Підтримка</a><span>Сервер NewLand не пов’язаний з Mojang чи Microsoft.</span></div></footer>
+<script src="newland.js"></script><script>
+const P=[
+['Флай',25,'#52d6ff','Політ на своїй ділянці та на спавні.'],
+['VIP',49,'#5ee6a0','Префікс у чаті, 3 точки дому, щотижневий набір.'],
+['Premium',89,'#4a8cff','Усе з VIP, 6 точок дому, кольоровий чат.'],
+['Лорд',149,'#a46bff','Усе з Premium, ремонт предмета в руці.'],
+['Ультра',229,'#ff5fc0','Усе з Лорда, 12 точок дому, переносний верстак.'],
+['Легенда',349,'#ffcf4a','Усе з Ультри, власний префікс.'],
+['Титан',549,'#ff8a3d','Усе з Легенди, ефекти частинок, 30 точок дому.'],
+['NewLand',899,'#ff2e9a','Найвища привілегія: усі можливості нижчих і унікальний значок.']];
+const C=[
+[['jm','змінити повідомлення під час входу на сервер'],['fly','режим польоту']],
+[['heal','вилікувати себе'],['vip','отримати набір привілею'],['back','повернутися на місце смерті'],['xyz','дізнатися свої координати']],
+[['feed','втамувати голод'],['ec','відкрити ендер-скриню будь-де']],
+[['repair','полагодити предмет у руці'],['craft','переносний верстак']],
+[['near','побачити гравців поблизу'],['nv','нічне бачення']],
+[['repair all','полагодити весь інвентар'],['ptime','свій час доби']],
+[['size','змінити свій розмір'],['tpahere','покликати гравця до себе']],
+[['god','режим невразливості'],['nick','змінити нік у чаті']]],
+R=[[2,1000,0],[2,1100,50],[3,1500,60],[4,2000,70],[5,2500,75],[6,3000,85],[8,4000,90],[10,5000,100]];
+P.forEach(([n,p,c,about],i)=>{
+const [count,size,keep]=R[i];
+document.getElementById('rows').insertAdjacentHTML('beforeend',`<tr><td><b class="rank" style="--rank:${c}">${n}</b></td><td>${p} ₴</td><td>${count}</td><td>${size}</td><td>${keep?keep+'%':'немає'}</td></tr>`);
+document.getElementById('ranks').insertAdjacentHTML('beforeend',`<section class="card"><h2 class="rank" style="--rank:${c};margin-bottom:8px">${n}</h2><p>${about}</p><h3>${i?'Нові команди':'Команди'}</h3><ul>${C[i].map(([k,t])=>`<li><b>/${k}</b> — ${t}</li>`).join('')}</ul><h3>Також</h3><ul><li>Префікс <b class="rank" style="--rank:${c}">[${n}]</b> у чаті та над головою</li><li>Привати: ${count}, по ${size} блоків</li>${keep?`<li>Збереження інвентарю після смерті з шансом ${keep}%</li>`:''}</ul></section>`);
+});
+</script>
+</body></html>

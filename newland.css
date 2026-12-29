@@ -1,0 +1,135 @@
+/* NewLand Design System
+   Шрифт: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700;800&display=swap">
+   Тема: <html data-theme="light|dark">, без атрибута діє системна.
+   Оформлення: <html data-skin="neon|emerald|gold">, без атрибута "лід".
+   Правила: одна головна кнопка на картку; зелена тільки для входу на сервер;
+   кольори брати лише з токенів; світло й темрява задаються через light-dark(). */
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#eef2f8,#0b0c10);
+  --card:light-dark(#ffffff,#111319);
+  --in:light-dark(#edf0f6,#171a22);
+  --in-hover:light-dark(#e2e7f0,#1d212b);
+  --txt:light-dark(#141720,#f3f2ff);
+  --txt2:light-dark(#3d4354,#c3c0de);
+  --mut:light-dark(#5d6374,#838a9e);
+  --line:light-dark(#0000001a,#ffffff12);
+  --shadow:light-dark(#2a365014,#00000080);
+  --ok:light-dark(#067a53,#20d999);
+
+  --r-s:5px; --r-m:6px; --r-l:7px;
+  --s-1:8px; --s-2:12px; --s-3:20px; --s-4:32px; --s-5:40px;
+
+  --a1:#3fb4f5; --a2:#1a86d0; --on-a:#fff;
+  --ac-l:#0a6aad; --ac-d:#4cc2ff;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+[data-skin="neon"]   {--a1:#8b4bf5;--a2:#e61e87;--on-a:#fff;   --ac-l:#b0126a;--ac-d:#ff6ab8}
+[data-skin="emerald"]{--a1:#10d090;--a2:#06905f;--on-a:#fff;   --ac-l:#067a53;--ac-d:#35e0a5}
+[data-skin="gold"]   {--a1:#ffd45c;--a2:#f0a020;--on-a:#2a1c00;--ac-l:#8a5a00;--ac-d:#ffcf4a}
+:root,[data-skin]{
+  --ac:light-dark(var(--ac-l),var(--ac-d));
+  --soft:color-mix(in srgb,var(--ac) 14%,transparent);
+  --glow:color-mix(in srgb,var(--a2) 36%,transparent);
+}
+
+/* Основа */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:500 15px/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:0 0 var(--s-2)}
+h2{font-size:19px;font-weight:700;margin:0 0 26px}
+h3{font-size:15px;font-weight:700;margin:var(--s-3) 0 var(--s-2)}
+a{color:var(--ac);text-decoration:none;font-weight:700}
+ol,ul{color:var(--txt2);padding-left:20px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+img{max-width:100%}
+
+/* Сітка */
+.w{max-width:960px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.nl-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--s-3);align-items:start}
+.col{display:grid;gap:var(--s-3);min-width:0}
+@media(max-width:760px){.nl-grid{grid-template-columns:minmax(0,1fr)}}
+.hero{display:block;width:100%;height:clamp(220px,34vw,420px);object-fit:cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero+*,header+main.nl-grid{position:relative;margin-top:-56px}
+
+/* Картка */
+.card{min-width:0;background:var(--card);border-radius:var(--r-m);padding:var(--s-5);box-shadow:0 24px 60px var(--shadow)}
+aside .card{padding:var(--s-4)}
+@media(max-width:760px){.card,aside .card{padding:24px}}
+
+/* Поля */
+input,select{width:100%;height:54px;margin-bottom:var(--s-2);padding:0 16px;background:var(--in);border:1px solid transparent;border-radius:var(--r-s);color:var(--txt);font:inherit;appearance:none}
+select{padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:right 23px center,right 17px center;background-size:6px 6px;background-repeat:no-repeat}
+input::placeholder{color:var(--mut)}
+input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px var(--soft)}
+
+/* Кнопки */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:6px;padding:0 20px;border:0;border-radius:var(--r-l);cursor:pointer;text-align:center;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;font:700 13px Onest,system-ui,sans-serif;color:var(--on-a);background:linear-gradient(var(--a1),var(--a2));box-shadow:inset 0 0 22px #ffffff3d,0 14px 34px var(--glow);transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn:disabled{cursor:default;filter:brightness(.8) saturate(.6);box-shadow:none}
+.btn.go{color:#fff;background:linear-gradient(#10d090,#06ab72);box-shadow:inset 0 0 22px #ffffff3d,0 14px 34px #0fc58544}
+.btn.cp{width:56px;flex:none;padding:0;letter-spacing:0;font-size:20px;color:#fff;background:linear-gradient(#8064ff,#5c3fe0);box-shadow:inset 0 0 18px #ffffff3d,0 14px 34px #6c4cf055}
+.btn.ghost,details button{color:var(--ac);background:var(--soft);box-shadow:none}
+details button{margin-top:10px;border:0;border-radius:var(--r-s);padding:10px 18px;font:700 13px Onest,system-ui,sans-serif;cursor:pointer}
+
+/* Акордеон */
+details{background:var(--in);border-radius:var(--r-s);margin-top:4px;transition:background .15s}
+details:hover{background:var(--in-hover)}
+summary{display:flex;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary i{display:none}
+summary b{font-weight:700}
+summary em{font-style:normal;font-weight:700;color:var(--ac)}
+summary::after{content:"›";margin-left:auto;color:var(--mut);font-size:18px;line-height:1}
+details[open] summary::after{transform:rotate(90deg)}
+details>div{padding:0 18px 18px;color:var(--txt2);font-size:14px}
+details ul{margin:0 0 16px;padding-left:18px;color:var(--txt);line-height:2}
+details li::marker{color:var(--mut)}
+details li b{color:var(--ac)}
+/* колір рангу: <b class="rank" style="--rank:#ffcf4a"> */
+details li b.rank,.rank{color:light-dark(color-mix(in srgb,var(--rank) 50%,#000),var(--rank))}
+
+/* Статуси */
+.wipe,.badge{display:inline-block;background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok);font-weight:700;font-size:12px;border-radius:4px;padding:6px 14px}
+#msg{min-height:22px;margin:10px 0 0;color:var(--ac);font-size:13px}
+.on{font-size:28px;font-weight:800;line-height:1.2}
+.on span{display:block;color:var(--ac)}
+.ip{font-size:17px;font-weight:800;margin:18px 0 12px;padding-top:16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.row{display:flex;gap:var(--s-1);align-items:stretch;flex-wrap:nowrap}
+
+/* Низ сторінки */
+.isle{display:block;width:100%;height:auto;max-width:360px;margin:-8px auto 24px}
+.pays{max-width:960px;margin:var(--s-5) auto 0;padding:0 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2);list-style:none}
+.pays li{display:flex;justify-content:center;align-items:center;min-width:130px;height:56px;background:var(--card);border-radius:var(--r-s);color:var(--txt)}
+.pays svg{width:44px;height:44px;fill:currentColor}
+footer{margin-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-block:28px}
+footer b{color:var(--txt)}
+
+/* Перемикач теми */
+.nl-switch{display:flex;flex-wrap:wrap;gap:var(--s-1);justify-content:flex-end;padding-block:var(--s-2)}
+.nl-switch select{width:auto;height:40px;margin:0;background-color:var(--card)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Меню */
+.nl-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s-1);padding-block:var(--s-2)}
+.nl-nav a{padding:8px 12px;border-radius:var(--r-s);color:var(--txt2);font-size:14px}
+.nl-nav a:hover{background:var(--in)}
+.nl-nav a[aria-current="page"]{background:var(--soft);color:var(--ac)}
+.nl-nav .nl-switch{margin-left:auto;padding:0}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3);padding-block:var(--s-3)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--s-3)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:700}
+.avatar{width:64px;height:64px;border-radius:var(--r-m);background:var(--soft);color:var(--ac);display:grid;place-items:center;font-size:24px;font-weight:800;margin-bottom:var(--s-3)}
+.meta{color:var(--mut);font-size:13px}
+a.btn{color:var(--on-a)} a.btn.go{color:#fff} a.btn.ghost{color:var(--ac)}
+.sel{overflow-wrap:anywhere;user-select:all;font-size:17px;font-weight:800}
