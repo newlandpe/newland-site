@@ -22,3 +22,36 @@
     box.append(select);
   }
 })();
+
+// Мобільне меню: кнопка-гамбургер для .nl-nav. Без скрипта посилання лишаються видимими.
+(() => {
+  const nav = document.querySelector('.nl-nav');
+  if (!nav) return;
+  const menu = document.createElement('div');
+  menu.className = 'nl-menu';
+  menu.id = 'nl-menu';
+  menu.append(...nav.children);
+  const brand = document.createElement('a');
+  brand.className = 'nl-brand';
+  brand.href = 'index.html';
+  brand.textContent = 'NewLand';
+  const burger = document.createElement('button');
+  burger.type = 'button';
+  burger.className = 'nl-burger';
+  burger.setAttribute('aria-controls', menu.id);
+  burger.append(document.createElement('span'));
+  const set = open => {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+  };
+  set(false);
+  burger.onclick = () => set(!nav.classList.contains('open'));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) set(false) });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false) });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); burger.focus() }
+  });
+  nav.append(brand, burger, menu);
+  nav.classList.add('js');
+})();

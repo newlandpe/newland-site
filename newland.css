@@ -133,3 +133,25 @@ th{color:var(--mut);font-weight:700}
 .meta{color:var(--mut);font-size:13px}
 a.btn{color:var(--on-a)} a.btn.go{color:#fff} a.btn.ghost{color:var(--ac)}
 .sel{overflow-wrap:anywhere;user-select:all;font-size:17px;font-weight:800}
+
+/* Гамбургер */
+.nl-menu{display:contents}
+.nl-brand,.nl-burger{display:none}
+@media(max-width:760px){
+  .nl-nav.js{justify-content:space-between}
+  .nl-nav.js .nl-brand{display:block;padding-inline:0;font-size:18px;font-weight:800;color:var(--txt);background:none}
+  .nl-nav.js .nl-burger{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-s);background:var(--card);color:var(--txt);cursor:pointer}
+  .nl-burger span,.nl-burger span::before,.nl-burger span::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .15s}
+  .nl-burger span{position:relative}
+  .nl-burger span::before,.nl-burger span::after{content:"";position:absolute;left:0}
+  .nl-burger span::before{transform:translateY(-6px)}
+  .nl-burger span::after{transform:translateY(6px)}
+  .nl-nav.open .nl-burger span{background:transparent}
+  .nl-nav.open .nl-burger span::before{background:var(--txt);transform:rotate(45deg)}
+  .nl-nav.open .nl-burger span::after{background:var(--txt);transform:rotate(-45deg)}
+  .nl-nav.js .nl-menu{display:none;width:100%;gap:4px;margin-top:var(--s-1);padding:var(--s-2);background:var(--card);border-radius:var(--r-m);box-shadow:0 24px 60px var(--shadow)}
+  .nl-nav.js.open .nl-menu{display:grid}
+  .nl-nav.js .nl-menu a{padding:12px;font-size:16px}
+  .nl-nav.js .nl-switch{margin:var(--s-1) 0 0;padding-top:var(--s-2);border-top:1px solid var(--line);justify-content:stretch}
+  .nl-nav.js .nl-switch select{flex:1;min-width:0;background-color:var(--in)}
+}
